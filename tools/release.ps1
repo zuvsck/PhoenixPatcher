@@ -140,15 +140,26 @@ $subjects
 "@
     }
 
+    # gh hands arguments to the Windows command line, where a quote inside the
+    # notes splits the argument and the tail is read as a file name. A notes
+    # file is the only reliable path for multi-line text.
+    $notesFile = Join-Path ([System.IO.Path]::GetTempPath()) ("phoenix-notes-" + [System.Guid]::NewGuid().ToString("n") + ".md")
+    [System.IO.File]::WriteAllText($notesFile, $Notes, (New-Object System.Text.UTF8Encoding($false)))
+
     $target = git rev-parse --abbrev-ref HEAD
     $createArgs = @("release", "create", $tag, $full, $small,
         "--target", $target,
         "--title", "Phoenix Patcher $Version",
-        "--notes", $Notes)
+        "--notes-file", $notesFile)
     if ($Draft) { $createArgs += "--draft" }
 
-    & $gh @createArgs
-    if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)" }
+    try {
+        & $gh @createArgs
+        if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)" }
+    }
+    finally {
+        Remove-Item $notesFile -Force -ErrorAction SilentlyContinue
+    }
 
     $url = & $gh release view $tag --json url --jq ".url"
     Write-Host ""
