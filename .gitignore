@@ -1,0 +1,27 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Shipped bundles — 184 MB zip, far past GitHub's per-file limit
+dist/
+
+# Backups of the target application's config, not source
+backups/
+
+# Runtime databases and working stores captured from the target
+analysis/stores/
+analysis/store-copy/
+
+# Python bytecode from the analysis scripts
+__pycache__/
+*.pyc
+
+# Raw byte dumps of the target binary
+analysis/*.bin
+
+# OS noise
+Thumbs.db
+desktop.ini
