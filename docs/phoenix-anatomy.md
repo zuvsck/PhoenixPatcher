@@ -324,7 +324,7 @@ principal passou a ser seguido de `test al, 1`. Por isso a regra antiga ("chamad
 janela") deixou de achar a função nessas builds: agora o localizador procura a comparação com `2`
 no corpo que envolve o `lea` e, se não achar, um nível abaixo, nos helpers chamados dali.
 
-Validado em 2.0.101321, 101396, 101497, 101605, 101618, 101661 e 101675. Em 101497 — a build
+Validado em 2.0.101321, 101396, 101497, 101605, 101618, 101661, 101675, 101686 e 101700. Em 101497 - a build
 patchada e verificada ao vivo — a regra nova aponta para o mesmo RVA que a antiga (`0x757ce62`).
 
 O cliente também sabe voltar sozinho para o Electron: grava `install-state\handoff.toml` com

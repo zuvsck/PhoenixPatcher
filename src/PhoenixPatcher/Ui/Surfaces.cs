@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using PhoenixPatcher.Core;
 
 namespace PhoenixPatcher.Ui
 {
@@ -178,7 +179,7 @@ namespace PhoenixPatcher.Ui
                 new Rectangle(second, Theme.Scale(this, 14), Width - second, Theme.Scale(this, 20)),
                 Theme.Dim, TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.NoPadding);
 
-            TextRenderer.DrawText(g, "Rust client for Discord", subtitle,
+            TextRenderer.DrawText(g, "Rust client for Discord  ·  v" + AppInfo.Version, subtitle,
                 new Rectangle(x + 1, Theme.Scale(this, 35), Width - x, Theme.Scale(this, 15)),
                 Theme.Faint, TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.NoPadding);
 

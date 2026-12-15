@@ -13,12 +13,16 @@
     <PlatformTarget>x64</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
     <Deterministic>true</Deterministic>
+    <!-- Without this the SDK appends +<git sha> to ProductVersion, so the same
+         source builds a different binary after every commit. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <DebugType>none</DebugType>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Product>Phoenix Patcher</Product>
     <AssemblyTitle>Phoenix Patcher</AssemblyTitle>
-    <FileVersion>1.0.0.0</FileVersion>
-    <Version>1.0.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Version>0.1</Version>
+    <RepositoryUrl>https://github.com/zuvsck/PhoenixPatcher</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +31,13 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <!-- Compiles with nothing but the .NET SDK: no Visual Studio, no Framework
+       4.8 developer pack. The reference assemblies come from NuGet, so a clean
+       clone builds on any machine with `dotnet` on PATH. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- Operator-supplied brand images, at assets\logo.png and assets\icon.png.

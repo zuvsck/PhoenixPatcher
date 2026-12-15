@@ -233,7 +233,7 @@ namespace PhoenixPatcher.Core
         private static bool LooksLikeDecision(PeImage image, long rva)
         {
             long offset = image.RvaToOffset(rva);
-            if (offset < 0) return false;
+            if (offset < 0 || offset + Patched.Length > image.Data.Length) return false;
             byte[] head = image.ReadBytes(offset, Patched.Length);
             if (head.SequenceEqual(Patched)) return true;
             for (int i = 0; i < ExpectedPrologue.Length; i++)

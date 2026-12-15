@@ -218,6 +218,7 @@ bypass. Não há opção para desligar.
 
 ```
 PhoenixPatcher.exe --cli --list
+PhoenixPatcher.exe --cli --version
 PhoenixPatcher.exe --cli --channel stable --payload "C:\...\phoenix-2.0.101497"
 PhoenixPatcher.exe --cli --channel stable --payload "C:\...\Data-2.0.101497.7z"
 PhoenixPatcher.exe --cli --channel canary --revert
@@ -228,7 +229,8 @@ PhoenixPatcher.exe --cli --icon assets\phoenix.ico
 
 `--payload` aceita pasta de build ou arquivo `.7z`. `--locate` é somente leitura: mostra o RVA que
 o localizador do gate encontrou e se o bypass já está aplicado, sem tocar no arquivo — é como
-conferir se uma build nova ainda casa com a assinatura.
+conferir se uma build nova ainda casa com a assinatura. `--version` imprime a versão carimbada
+no csproj, a mesma que aparece no cabeçalho da janela.
 
 Flags: `--no-bypass`, `--no-identity`, `--no-launch` desligam cada etapa; por
 padrão as três são aplicadas. `--mark arquivo.png` grava só o desenho da marca,
@@ -240,8 +242,10 @@ para conferir o logo ampliado.
 dotnet build src\PhoenixPatcher\PhoenixPatcher.csproj -c Release
 ```
 
-Saída em `src\PhoenixPatcher\bin\Release\net48\PhoenixPatcher.exe`. Requer .NET
-Framework 4.8, que já vem no Windows 10/11 — nada para instalar.
+Saída em `src\PhoenixPatcher\bin\Release\net48\PhoenixPatcher.exe`. Requer apenas o .NET SDK
+(8 ou mais recente): as reference assemblies do Framework 4.8 vêm do NuGet
+(`Microsoft.NETFramework.ReferenceAssemblies`), então não é preciso Visual Studio nem o developer
+pack. O build é determinístico — mesmo código e mesma versão produzem o mesmo SHA-256.
 
 `PhoenixPatcher.exe.config` é opcional. O modo por monitor vem do `app.manifest`
 (`dpiAwareness = permonitorv2`), e a verificação confirma: sem o `.config` o
@@ -279,15 +283,26 @@ powershell -ExecutionPolicy Bypass -File tools\make-dist.ps1
 Saída em `dist\`:
 
 ```
-PhoenixPatcher.exe          1,1 MB
-7zr.exe                     589 KB
-Data-2.0.101497.7z          181 MB
-PhoenixBundle.zip           182 MB   <- um arquivo só para enviar
+PhoenixPatcher.exe               1,1 MB
+7zr.exe                          589 KB
+Data-2.0.101497.7z               182 MB
+PhoenixPatcher.0.1.zip           184 MB   <- um arquivo só para enviar
 ```
 
-O `PhoenixBundle.zip` contém os outros três, sem pasta raiz: extrair deixa tudo
+O `PhoenixPatcher.<versão>.zip` contém os outros três, sem pasta raiz: extrair deixa tudo
 lado a lado, que é o layout que o patcher espera. Se preferir, mande os três
-soltos — o resultado é o mesmo.
+soltos — o resultado é o mesmo. O nome carrega a versão do **patcher** (o `<Version>` do
+csproj); a versão do **payload** vai no nome do `Data-*.7z`.
+
+`-Payload` aceita pasta de build ou um `Data-*.7z` já pronto. Se o arquivo daquela versão já
+existe em `dist\`, ele é reaproveitado: reconstruir depois de uma mudança de código leva
+segundos em vez de seis minutos. `-ForcePayload` recomprime. `-ExeOnly` gera só o zip pequeno
+(`PhoenixPatcher.<versão>-exe.zip`, exe + `7zr`), para quem já tem o payload — útil em máquina
+sem Phoenix nenhum.
+
+`tools\release.ps1` fecha o ciclo: exige árvore limpa e tag inexistente, confere se o exe
+reporta a versão sendo publicada, chama o `make-dist` e sobe os dois zips como release no
+GitHub com `gh release create`. A tag é `v<versão>`.
 
 O `Data-<versão>.7z` é LZMA2 com AES-256 e cabeçalho criptografado (`-mhe=on`),
 então sem a senha o `7z` nem lista os nomes dos arquivos. A senha está compilada

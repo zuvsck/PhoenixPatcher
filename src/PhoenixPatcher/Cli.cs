@@ -45,6 +45,12 @@ namespace PhoenixPatcher
                 var installer = new PhoenixInstaller();
                 var log = new SyncProgress();
 
+                if (flags.Contains("--version"))
+                {
+                    Console.WriteLine("Phoenix Patcher " + AppInfo.Version);
+                    return 0;
+                }
+
                 if (flags.Contains("--list"))
                 {
                     foreach (DiscordInstall install in installer.Detect(log))
